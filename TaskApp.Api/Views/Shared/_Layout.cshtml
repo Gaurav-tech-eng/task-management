@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Task Management Web API & MVC Demo</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #0056b3; }
+        footer { margin-top: 20px; text-align: center; font-size: 0.9em; color: #777; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Task Management MVC Demo</h1>
+            <p>This is a server-side rendered view fetching from the same Service Layer as the Web API.</p>
+        </header>
+        <main role="main">
+            @RenderBody()
+        </main>
+        <footer>
+            &copy; @DateTime.Now.Year - TaskApp.Api
+        </footer>
+    </div>
+</body>
+</html>

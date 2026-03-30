@@ -1,0 +1,54 @@
+@model IEnumerable<TaskApp.Api.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "Task List";
+}
+
+<style>
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+    th { background-color: #f8f9fa; }
+    .status-completed { color: green; font-weight: bold; }
+    .status-pending { color: orange; font-weight: bold; }
+</style>
+
+<h2>@ViewData["Title"]</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Created At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if(!Model.Any())
+        {
+            <tr>
+                <td colspan="5" style="text-align:center;">No tasks found. Use the API or Angular UI to create some!</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Title</td>
+                    <td>@item.Description</td>
+                    <td>
+                        @if(item.IsCompleted) {
+                            <span class="status-completed">Completed</span>
+                        } else {
+                            <span class="status-pending">Pending</span>
+                        }
+                    </td>
+                    <td>@item.CreatedAt.ToLocalTime().ToString("g")</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
